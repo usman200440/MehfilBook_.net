@@ -1,0 +1,184 @@
+﻿@using Newtonsoft.Json
+@{
+    var user = Context.Session.GetString("admin");
+    Users? userdata = null;
+
+    if (string.IsNullOrEmpty(user))
+    {
+        Context.Response.Redirect("/Home/Auth");
+    }
+    else
+    {
+        userdata = JsonConvert.DeserializeObject<Users>(user);
+        if (userdata == null || userdata.RoleId != 1)
+        {
+            Context.Response.Redirect("/Home/Auth");
+        }
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>MehfillBook -Super- Admin</title>
+
+    <!-- Custom fonts for this template-->
+    <link href="~/admin/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+          rel="stylesheet">
+
+    <!-- Custom styles for this template-->
+    <link href="~/admin/css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="~/admin/css/sb-admin-2.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+</head>
+
+<body id="page-top">
+    @{
+        var successMsg = Context.Request.Cookies["success-msg"];
+        if (!string.IsNullOrEmpty(successMsg))
+        {
+            <div id="message" class="fixed-msg text-center bg-success text-white p-2 w-50 mt-3">
+                @successMsg
+            </div>
+        }
+
+        var errorMsg = Context.Request.Cookies["error-msg"];
+        if (!string.IsNullOrEmpty(errorMsg))
+        {
+            <div id="message" class="fixed-msg text-center bg-danger text-white p-2 w-50 mt-3">
+                @errorMsg
+            </div>
+        }
+
+        var infoMsg = Context.Request.Cookies["info-msg"];
+        if (!string.IsNullOrEmpty(infoMsg))
+        {
+            <div id="message" class="fixed-msg text-center bg-info text-dark p-2 w-50 mt-3">
+                @infoMsg
+            </div>
+        }
+    }
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" asp-action="Index" asp-controller="Admin">
+               
+                <div class="sidebar-brand-text mx-3">Main Admin</div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
+            <li class="nav-item active">
+                <a class="nav-link" asp-action="Index" asp-controller="Admin">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+       
+            <hr class="sidebar-divider">
+
+       
+            <div class="sidebar-heading">
+                Pages
+            </div>
+
+            <li class="nav-item">
+                <a class="nav-link" asp-action="Coupans" asp-controller="Admin">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Coupans</span>
+                </a>
+            </li>
+   
+            <li class="nav-item">
+                <a class="nav-link" asp-action="Banquet" asp-controller="Admin">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Banquets Owner</span>
+                </a>
+            </li>
+
+      
+            <li class="nav-item">
+                <a class="nav-link" asp-action="Vendors" asp-controller="Admin">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Vendor</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider my-0">
+
+            <li class="nav-item">
+                <a class="nav-link" asp-action="Logout" asp-controller="Admin">
+                    <span>Logout</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider my-0">
+            <br />
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+        </ul>
+        <div id="content-wrapper" class="d-flex flex-column container-fluid">
+        @RenderBody()
+    </div>
+        <!-- Scroll to Top Button-->
+        <a class="scroll-to-top rounded" href="#page-top">
+            <i class="fas fa-angle-up"></i>
+        </a>
+
+    
+
+        <!-- Bootstrap core JavaScript-->
+        <script src="~/admin/vendor/jquery/jquery.min.js"></script>
+        <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Core plugin JavaScript-->
+        <script src="~/admin/vendor/jquery-easing/jquery.easing.min.js"></script>
+
+        <!-- Custom scripts for all pages-->
+        <script src="~/admin/js/sb-admin-2.min.js"></script>
+
+        <!-- Page level plugins -->
+        <script src="~/admin/vendor/chart.js/Chart.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <!-- Page level custom scripts -->
+        <script src="~/admin/js/demo/chart-area-demo.js"></script>
+        <script src="~/admin/js/demo/chart-pie-demo.js"></script>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+        <script>
+            $(document).ready(function () {
+                setTimeout(function () {
+                    $('#message').fadeOut();
+                }, 3000);
+            });
+      
+            $(document).ready(function () {
+                $('#usersTable').DataTable();
+            });
+        </script>
+
+
+</body>
+
+</html>

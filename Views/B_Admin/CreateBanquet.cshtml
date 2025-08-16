@@ -1,0 +1,177 @@
+﻿@model FYP__MehfilBook_.Models.Banquet
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+    var banquet_data = (List<Banquet>)TempData["banquet"];
+}
+
+<h2 class="mb-4 mt-4">Create Banquet/Lawn</h2>
+
+<div class="card shadow p-4">
+    <form asp-action="CreateBanquet" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Name</label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-hotel"></i></span>
+                </div>
+                <input asp-for="BanquetName" class="form-control" />
+            </div>
+            <span asp-validation-for="BanquetName" class="text-danger"></span>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-8">
+                <label asp-for="Location"></label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-hotel"></i></span>
+                    </div>
+                    <input asp-for="Location" class="form-control" />
+                </div>
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="type"></label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-list"></i></span>
+                    </div>
+                    <select asp-for="type" class="form-control">
+                        <option value="" disabled>-- Select Type --</option>
+                        <option value="Banquet">Banquet</option>
+                        <option value="Lawn">Lawn</option>
+                    </select>
+                </div>
+                <span asp-validation-for="type" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-4">
+                <label asp-for="Capacity"></label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-users"></i></span>
+                    </div>
+                    <input asp-for="Capacity" class="form-control" type="number" min="1" />
+                </div>
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="rates">Rates (PKR)</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-money-bill"></i></span>
+                    </div>
+                    <input asp-for="rates" class="form-control" type="number" min="0" />
+                </div>
+                <span asp-validation-for="rates" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="Tax">Tax</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-money-bill"></i></span>
+                    </div>
+                    <input asp-for="Tax" class="form-control" type="number" min="5" max="100"/>
+                </div>
+                <span asp-validation-for="Tax" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Upload Images</label>
+            <div class="custom-file-upload">
+                <label for="Images" class="upload-label">
+                    <i class="fas fa-cloud-upload-alt"></i> Choose Images
+                </label>
+                <input type="file" id="Images" name="Images" multiple accept="image/*" onchange="updateFileList()" />
+                <small id="file-count" class="form-text text-muted">No file selected</small>
+            </div>
+        </div>
+
+
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-success w-25">
+                <i class="fas fa-plus-circle"></i> Create Banquet
+            </button>
+        </div>
+    </form>
+</div>
+
+<hr class="my-5" />
+<h4>Existing Vendors</h4>
+
+<div class="table-responsive mb-5">
+    <table id="usersTable" class="display table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Type</th>
+                <th>Rates</th>
+                <th>Capacity</th>
+                <th>Status</th>
+                <th>Action</th>
+                <th>Update</th>
+                <th>Images</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (banquet_data != null && banquet_data.Any())
+            {
+                int number = 1;
+                foreach (var x in banquet_data)
+                {
+                    <tr>
+                        <td>@number</td>
+                        <td>@x.BanquetName</td>
+                        <td>@x.Location</td>
+                        <td>@x.type</td>
+                        <td>@x.rates</td>
+                        <td>@x.Capacity</td>
+                        @if (x.isActive == "Deactive")
+                        {
+                            <td class="bg-danger text-white">@x.isActive</td>
+                        }
+                        else
+                        {
+                            <td class="bg-success text-white">@x.isActive</td>
+                        }
+                        @if (x.isActive == "Deactive")
+                        {
+                            <td>
+                                <a asp-route-id="@x.b_id" asp-action="BanquetStatus" asp-controller="B_Admin" class="btn btn-outline-dark">Active</a>
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+                                <a asp-route-id="@x.b_id" asp-action="BanquetStatus" asp-controller="B_Admin" class="btn btn-outline-dark">Deactive</a>
+                            </td>
+                        }
+                        <td>
+                            <a asp-route-id="@x.b_id" asp-action="update_banquet_page" asp-controller="B_Admin" class="btn btn-success">Update</a>
+                        </td>
+                        <td>
+                            <a asp-route-id="@x.b_id" asp-action="BanquetImages" asp-controller="B_Admin" class="btn btn-info">View</a>
+                        </td>
+                    </tr>
+                    number++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="10" class="text-center text-muted">No Banquet found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

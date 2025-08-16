@@ -1,0 +1,37 @@
+﻿@model List<FYP__MehfilBook_.Models.DiscountCoupons>
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">All Discount Coupons</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var coupon in Model)
+        {
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Coupon Code: @coupon.Code</h5>
+                    <p class="card-text">Discount Value: @coupon.DiscountValue %</p>
+                    <p class="card-text">Expiry Date: @coupon.ExpiryDate.ToString("yyyy-MM-dd")</p>
+                    <p class="card-text">
+                        Status:
+                        @if (coupon.isValid == "valid")
+                        {
+                            <span class="badge bg-success">Valid</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Expired</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info">No discount coupons available.</div>
+    }
+</div>

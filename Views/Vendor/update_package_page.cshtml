@@ -1,0 +1,43 @@
+﻿@model FYP__MehfilBook_.Models.Package
+
+@{
+    Layout = "~/Views/Shared/VendorLayout.cshtml";
+}
+
+
+<h2 class="mb-4 mt-4">Update Package</h2>
+
+<div class="card shadow p-4">
+    <form asp-action="UpdatePackage" method="post">
+        <input asp-for="Id" type="hidden" class="form-control" />
+        <div class="form-group">
+            <label>Package Name</label>
+            <input asp-for="Name" name="Name" class="form-control" required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label>No. of Persons</label>
+                <input asp-for="person" name="person" type="number" min="1" class="form-control" required />
+                <span asp-validation-for="person" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label>Price (PKR)</label>
+                <input asp-for="price" name="price" type="number" min="0" class="form-control" required />
+                <span asp-validation-for="price" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label>Tax</label>
+                <input asp-for="Tax" name="tax" type="number" min="5" max="100" class="form-control" required />
+                <span asp-validation-for="Tax" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-success w-25">
+                <i class="fas fa-check-circle"></i> Update Package
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,78 @@
+﻿@model List<FYP__MehfilBook_.Models.Invoices>
+@{
+    Layout = "~/Views/Shared/VendorLayout.cshtml";
+}
+
+<h4>Invoices</h4>
+
+<div class="table-responsive mb-5" style="overflow-x: auto;">
+    <table id="usersTable" class="display table table-bordered table-striped" style="min-width: 1400px; white-space: nowrap;">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Invoice Number</th>
+                <th>Banquet Name</th>
+                <th>Package Name</th>
+                <th>Banquet Location</th>
+                <th>Event Date</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Food Items</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int number = 1;
+                foreach (var x in Model)
+                {
+                    <tr>
+                        <td>@number</td>
+                        <td>In-@x.InvoiceID.ToString("D5")</td>
+                        <td>@x.SaleOrders.Quotations.Banquet.BanquetName</td>
+                        <td>@x.SaleOrders.Quotations.FoodPackages.Name</td>
+                        <td>@x.SaleOrders.Quotations.Banquet.Location</td>
+                        <td>@x.SaleOrders.Quotations.EventDate.ToString("yyyy-MMM-dd")</td>
+                        <td>
+                            @((x.SaleOrders.Quotations.Vendor_Rates +
+                                (x.SaleOrders.Quotations.Vendor_Rates * (x.SaleOrders.Quotations.Vendor_Tax / 100))))
+                            <b class="text-danger"> Rps</b>
+                        </td>
+                        <td>
+                            @{
+                                string status = x.PaidStatus?.ToLower();
+                            }
+                            @if (status == "paid")
+                            {
+                                <span class="badge bg-success text-white">Clear Paid</span>
+                            }
+                            else if (status == "unpaid")
+                            {
+                                <span class="badge bg-info text-white">Unpaid</span>
+                            }
+                            else if (status == "cancelled")
+                            {
+                                <span class="badge bg-danger text-white">Cancelled</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary text-white">Unknown</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="InvoiceFood" asp-controller="Vendor" asp-route-id="@x.SaleOrders.Quotations.PackageID" class="btn btn-sm btn-primary">View</a>
+                        </td>
+                    </tr>
+                    number++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="16" class="text-center text-muted">No Invoice found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

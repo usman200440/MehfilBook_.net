@@ -1,0 +1,93 @@
+﻿@using Newtonsoft.Json
+@{
+    var user = Context.Session.GetString("client");
+    var admin = Context.Session.GetString("admin");
+    var b_admin = Context.Session.GetString("b_admin");
+    var vendor = Context.Session.GetString("vendor");
+    if (user != null)
+    {
+        Context.Response.Redirect("/Client/Index");
+    }
+    if (admin != null)
+    {
+        Context.Response.Redirect("/Admin/Index");
+    }
+     if (b_admin != null)
+    {
+        Context.Response.Redirect("/B_Admin/Index");
+    }
+    if (vendor != null)
+    {
+        Context.Response.Redirect("/Vendor/Index");
+    }
+
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MehfillBook</title>
+    <link rel="stylesheet" href="~/auth/style.css">
+    <link href="~/css/site.css" rel="stylesheet" />
+</head>
+<body>
+    @{
+        var successMsg = Context.Request.Cookies["success-msg"];
+        if (!string.IsNullOrEmpty(successMsg))
+        {
+            <div id="message" class="fixed-msg text-center bg-success text-white p-2 w-50 mt-3">
+                @successMsg
+            </div>
+        }
+
+        var errorMsg = Context.Request.Cookies["error-msg"];
+        if (!string.IsNullOrEmpty(errorMsg))
+        {
+            <div id="message" class="fixed-msg text-center bg-danger text-white p-2 w-50 mt-3">
+                @errorMsg
+            </div>
+        }
+
+        var infoMsg = Context.Request.Cookies["info-msg"];
+        if (!string.IsNullOrEmpty(infoMsg))
+        {
+            <div id="message" class="fixed-msg text-center bg-info text-dark p-2 w-50 mt-3">
+                @infoMsg
+            </div>
+        }
+    }
+    <div class="wrapper">
+        <div class="title-text">
+            <div class="title login">Login Form</div>
+            <div class="title signup">Signup Form</div>
+        </div>
+        <div class="form-container">
+            <div class="slide-controls">
+                <input type="radio" name="slide" id="login" checked>
+                <input type="radio" name="slide" id="signup">
+                <label for="login" class="slide login">Login</label>
+                <label for="signup" class="slide signup">Signup</label>
+                <div class="slider-tab"></div>
+            </div>
+            <div class="form-inner">
+            @RenderBody()
+            </div>
+        </div>
+    </div>
+    <!-- partial -->
+    
+    <script src="~/auth/script.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            setTimeout(function () {
+                $('#message').fadeOut();
+            }, 3000);
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

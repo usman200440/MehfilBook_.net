@@ -1,0 +1,108 @@
+﻿@model FYP__MehfilBook_.Models.DiscountCoupons
+
+@{
+    var coupons = (List<FYP__MehfilBook_.Models.DiscountCoupons>)TempData["data"];
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2 class="mb-4 mt-4">Create Discount Coupon</h2>
+
+<div class="card shadow p-4">
+    <form asp-action="Coupans" method="post">
+        <div class="form-group">
+            <label asp-for="Code"></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-tag"></i></span>
+                </div>
+                <input asp-for="Code" class="form-control" placeholder="Enter Coupon Code" required/>
+            </div>
+            <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DiscountValue"></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-percent"></i></span>
+                </div>
+                <input asp-for="DiscountValue" min="1" max="99" class="form-control" placeholder="Enter Discount Value" required/>
+            </div>
+            <span asp-validation-for="DiscountValue" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ExpiryDate"></label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                </div>
+                <input asp-for="ExpiryDate" type="date" class="form-control" required/>
+            </div>
+            <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-success w-25">
+                <i class="fas fa-plus-circle"></i> Create Coupon
+            </button>
+        </div>
+    </form>
+</div>
+
+<hr class="my-5" />
+<h4>Existing Discount Coupons</h4>
+
+<div class="table-responsive mb-5">
+    <table class="display table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Code</th>
+                <th>Discount Value</th>
+                <th>Expiry Date</th>
+                <th>Is Valid</th>
+                <th>Expired</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (coupons != null && coupons.Any())
+            {
+                int i = 1;
+                foreach (var c in coupons)
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td>@c.Code</td>
+                        <td>@c.DiscountValue</td>
+                        <td>@c.ExpiryDate.ToShortDateString()</td>
+                        @if (c.isValid == "valid")
+                        {
+                            <td class="bg-success text-white">Vaild</td>
+                        }
+                        else
+                        {
+                            <td class="bg-danger text-white">Used</td>
+                        }
+                        @if (c.ExpiryDate > DateTime.Now)
+                        {
+                            <td class="bg-success text-white">No</td>
+                        }
+                        else
+                        {
+                            <td class="bg-danger text-white">Yes</td>
+                        }
+                        
+                    </tr>
+                    i++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No coupons found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

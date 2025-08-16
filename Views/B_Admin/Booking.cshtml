@@ -1,0 +1,210 @@
+﻿@using Newtonsoft.Json
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+    var combinedData = JsonConvert.DeserializeObject<dynamic>(TempData["CombinedData"]?.ToString());
+    var banquetList = combinedData?.Banquets;
+    var packageList = combinedData?.Packages;
+    var discountCoupons = combinedData?.Coupons;
+    var userList = combinedData?.Users;
+}
+
+<h2 class="mb-4 mt-4">Create Quotation</h2>
+
+<div class="card shadow p-4">
+    <form id="quotationForm" asp-action="Booking" asp-controller="B_Admin" method="post">
+        <div class="form-row">
+            <!-- Banquet Dropdown -->
+            <div class="form-group col-md-6">
+                <label for="BanquetID">Banquet</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-hotel"></i></span>
+                    </div>
+                    <select id="BanquetID" name="BanquetID" class="form-control" onchange="updateBanquetDetails()">
+                        <option value="">-- Select Banquet --</option>
+                        @foreach (var banquet in banquetList)
+                        {
+                            <option value="@banquet.b_id"
+                                    data-name="@banquet.BanquetName"
+                                    data-price="@banquet.rates"
+                                    data-tax="@banquet.Tax"
+                                    data-capacity="@banquet.Capacity">
+                                Banquet: @banquet.BanquetName - @banquet.rates Rps - @banquet.Tax% - Capacity: @banquet.Capacity
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <!-- Package Dropdown -->
+            <div class="form-group col-md-6">
+                <label for="PackageID">Package</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-box"></i></span>
+                    </div>
+                    <select id="PackageID" name="PackageID" class="form-control" onchange="updatePackageDetails()">
+                        <option value="">-- Select Package --</option>
+                        @foreach (var package in packageList)
+                        {
+                            <option value="@package.Id"
+                                    data-name="@package.Name"
+                                    data-rate="@package.price"
+                                    data-tax="@package.Tax">
+                                @package.Name - @package.price Rps - @package.Tax%
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <!-- Customer Dropdown -->
+            <div class="form-group col-md-6">
+                <label for="CustomerID">Customer (Email)</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    </div>
+                    <select id="CustomerID" name="CustomerID" class="form-control" required>
+                        <option value="">-- Select Customer --</option>
+                        @foreach (var user in userList)
+                        {
+                            <option value="@user.Id">@user.Email</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <!-- Coupon Dropdown -->
+            <div class="form-group col-md-6">
+                <label for="CouponID">Coupon</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-tags"></i></span>
+                    </div>
+                    <select id="CouponID" name="CouponID" class="form-control" onchange="updateBanquetDetails()">
+                        <option value="">-- Select Coupon --</option>
+                        @foreach (var coupon in discountCoupons)
+                        {
+                            <option value="@coupon.CouponID" data-discount="@coupon.DiscountValue">
+                                @coupon.DisplayText
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <!-- Guest Count -->
+            <div class="form-group col-md-4">
+                <label for="GuestsCount">Guest Count</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-users"></i></span>
+                    </div>
+                    <input id="GuestsCount" name="GuestsCount" class="form-control" type="number" min="1" required />
+                </div>
+            </div>
+
+            <!-- Event Date -->
+            <div class="form-group col-md-4">
+                <label for="EventDate">Event Date</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                    </div>
+                    <input id="EventDate" name="EventDate" class="form-control" type="date" required />
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <!-- Banquet Rates -->
+            <div class="form-group col-md-4">
+                <label for="Banquet_rates">Banquet Rates</label>
+                <input id="Banquet_rates" name="Banquet_rates" class="form-control" type="number" readonly />
+            </div>
+
+            <!-- Vendor Rates -->
+            <div class="form-group col-md-4">
+                <label for="Vendor_Rates">Vendor Rates</label>
+                <input id="Vendor_Rates" name="Vendor_Rates" class="form-control" type="number" readonly />
+            </div>
+
+            <!-- Banquet Tax -->
+            <div class="form-group col-md-4">
+                <label for="Banquet_Tax">Banquet Tax (%)</label>
+                <input id="Banquet_Tax" name="Banquet_Tax" class="form-control" type="number" readonly />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <!-- Vendor Tax -->
+            <div class="form-group col-md-4">
+                <label for="Vendor_Tax">Vendor Tax (%)</label>
+                <input id="Vendor_Tax" name="Vendor_Tax" class="form-control" type="number" readonly />
+            </div>
+
+            <!-- Total Amount -->
+            <div class="form-group col-md-4">
+                <label for="TotalAmount">Total Amount (Rs.)</label>
+                <input id="TotalAmount" name="TotalAmount" class="form-control" type="number" readonly />
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-primary w-25">
+                <i class="fas fa-check-circle"></i> Submit Quotation
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function updateBanquetDetails() {
+        const banquet = document.getElementById("BanquetID");
+        const coupon = document.getElementById("CouponID");
+
+        const banquetRate = parseFloat(banquet.options[banquet.selectedIndex]?.getAttribute('data-price')) || 0;
+        const banquetTax = parseFloat(banquet.options[banquet.selectedIndex]?.getAttribute('data-tax')) || 0;
+        const discount = parseFloat(coupon.options[coupon.selectedIndex]?.getAttribute('data-discount')) || 0;
+
+        // Apply discount only if both are selected
+        let discountedRate = banquetRate;
+        if (banquetRate > 0 && discount > 0) {
+            discountedRate = banquetRate - (banquetRate * discount / 100);
+        }
+
+        document.getElementById("Banquet_rates").value = discountedRate.toFixed(2);
+        document.getElementById("Banquet_Tax").value = banquetTax;
+
+        updateTotalAmount(); // Recalculate full total
+    }
+
+    function updatePackageDetails() {
+        var pkg = document.getElementById("PackageID");
+        var pkgRate = parseFloat(pkg.options[pkg.selectedIndex]?.getAttribute('data-rate')) || 0;
+        var pkgTax = parseFloat(pkg.options[pkg.selectedIndex]?.getAttribute('data-tax')) || 0;
+
+        document.getElementById("Vendor_Rates").value = pkgRate;
+        document.getElementById("Vendor_Tax").value = pkgTax;
+
+        updateTotalAmount();
+    }
+
+    function updateTotalAmount() {
+        var banquetRate = parseFloat(document.getElementById("Banquet_rates").value) || 0;
+        var vendorRate = parseFloat(document.getElementById("Vendor_Rates").value) || 0;
+        var banquetTax = parseFloat(document.getElementById("Banquet_Tax").value) || 0;
+        var vendorTax = parseFloat(document.getElementById("Vendor_Tax").value) || 0;
+
+        var subtotal = banquetRate + vendorRate;
+        var taxTotal = (banquetRate * banquetTax / 100) + (vendorRate * vendorTax / 100);
+        var total = subtotal + taxTotal;
+
+        document.getElementById("TotalAmount").value = total.toFixed(2);
+    }
+</script>

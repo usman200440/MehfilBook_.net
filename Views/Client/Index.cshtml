@@ -1,0 +1,102 @@
+﻿@{
+    Layout = "~/Views/Shared/ClientLayout.cshtml";
+    var vendor = (List<Users>)TempData["vendors"];
+    var banquet = (List<Banquet>)TempData["banquet"];
+}
+
+<div class="slider_area">
+    <div class="single_slider  d-flex align-items-center slider_bg_1 overlay">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-xl-12">
+                    <div class="slider_text text-center">
+                        <div class="shape_1 wow fadeInUp" data-wow-duration="1s" data-wow-delay=".2s">
+                            <img src="~/user/img/shape/shape_1.svg" alt="">
+                        </div>
+                        <div class="shape_2 wow fadeInDown" data-wow-duration="1s" data-wow-delay=".2s">
+                            <img src="~/user/img/shape/shape_2.svg" alt="">
+                        </div>
+                        <span class="wow fadeInLeft" data-wow-duration="1s" data-wow-delay=".3s">Banquet</span>
+                        <h3 class="wow fadeInLeft" data-wow-duration="1s" data-wow-delay=".4s">MehfillBook</h3>
+                        <p class="wow fadeInLeft" data-wow-duration="1s" data-wow-delay=".5s">Booking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="performar_area black_bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section_title mb-80">
+                    <h3 class="wow fadeInRight" data-wow-duration="1s" data-wow-delay=".3s">Latest Vendors</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="row">
+                    @foreach (var v in vendor)
+                    {
+                        <div class="col-lg-6 col-md-6">
+                            <div class="single_performer wow fadeInUp" data-wow-duration="1s" data-wow-delay=".3s">
+                                <div data-tilt class="thumb">
+                                    <img src="~/user/img/performer/vendor.jpg" alt="">
+                                </div>
+                                <div class="performer_heading">
+                                    <h4>@v.FirstName @v.LastName</h4>
+                                    <span>@v.Email</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="program_details_area detials_bg_1 overlay2">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section_title text-center mb-80  wow fadeInRight" data-wow-duration="1s" data-wow-delay=".3s">
+                    <h3>Banquets</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="program_detail_wrap">
+                    <div class="single_propram">
+                        <div class="inner_wrap">
+                            <div class="circle_img"></div>
+                            <div class="porgram_top">
+                                <span class=" wow fadeInLeft" data-wow-duration="1s" data-wow-delay=".3s">Easy</span>
+                                <h4 class=" wow fadeInUp" data-wow-duration="1s" data-wow-delay=".4s">Booking</h4>
+                            </div>
+                        </div>
+                    </div>
+                    @foreach (var b in banquet)
+                    {
+                        var firstImage = b.BanquetImages.LastOrDefault();
+                        <div class="single_propram">
+                            <div class="inner_wrap">
+                                <div class="circle_img"></div>
+                                <div class="porgram_top">
+                                    <span class=" wow fadeInLeft" data-wow-duration="1s" data-wow-delay=".3s">@b.BanquetName</span>
+                                    <h4 class=" wow fadeInUp" data-wow-duration="1s" data-wow-delay=".4s">Owner: @b.Users.FirstName @b.Users.LastName</h4>
+                                </div>
+                                <div class="thumb wow fadeInUp" data-wow-duration="1s" data-wow-delay=".5s">
+                                    <img src="~/uploads/@(firstImage?.Name ?? "img.png")" alt="">
+                                </div>
+                                <a asp-action="Booking_Banquet" asp-controller="Client" asp-route-id="@b.b_id" class="wow fadeInRight btn-view" data-wow-duration="1s" data-wow-delay=".6s"><h4>Booking Now</h4></a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

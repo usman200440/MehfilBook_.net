@@ -1,0 +1,182 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\models\\filter\\adminauthfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:models\\filter\\adminauthfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\views\\shared\\clientlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:views\\shared\\clientlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\models\\filter\\clientauthfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:models\\filter\\clientauthfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\controllers\\clientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:controllers\\clientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\models\\fyp_context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:models\\fyp_context.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\controllers\\b_admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:controllers\\b_admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|c:\\users\\usman\\source\\repos\\fyp (mehfilbook)\\views\\admin\\banquet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AD608A03-BC4D-4B84-B918-4E65942D8DE4}|FYP (MehfilBook).csproj|solutionrelative:views\\admin\\banquet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "B_AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Controllers\\B_AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\B_AdminController.cs",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Controllers\\B_AdminController.cs",
+              "RelativeToolTip": "Controllers\\B_AdminController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAHoBAAAVAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-18T13:51:03.825Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ClientLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Views\\Shared\\ClientLayout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\ClientLayout.cshtml",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Views\\Shared\\ClientLayout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\ClientLayout.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-14T10:49:19.195Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ClientAuthFilter.cs",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Models\\Filter\\ClientAuthFilter.cs",
+              "RelativeDocumentMoniker": "Models\\Filter\\ClientAuthFilter.cs",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Models\\Filter\\ClientAuthFilter.cs",
+              "RelativeToolTip": "Models\\Filter\\ClientAuthFilter.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABUAAABSAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-14T10:48:33.291Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAAAUAAAAAAIBgOzEiwBIAAAAPAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-14T10:45:40.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-14T10:45:35.302Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminAuthFilter.cs",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Models\\Filter\\AdminAuthFilter.cs",
+              "RelativeDocumentMoniker": "Models\\Filter\\AdminAuthFilter.cs",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Models\\Filter\\AdminAuthFilter.cs",
+              "RelativeToolTip": "Models\\Filter\\AdminAuthFilter.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAaGYiwBwAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-26T21:01:07.374Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FYP_Context.cs",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Models\\FYP_Context.cs",
+              "RelativeDocumentMoniker": "Models\\FYP_Context.cs",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Models\\FYP_Context.cs",
+              "RelativeToolTip": "Models\\FYP_Context.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABkAAAAMAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-26T20:42:15.46Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Banquet.cshtml",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Views\\Admin\\Banquet.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Banquet.cshtml",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Views\\Admin\\Banquet.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Banquet.cshtml",
+              "ViewState": "AQIAACoAAAAAAABieT8wwD4AAAASAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-19T22:14:32.103Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-19T21:26:50.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ClientController.cs",
+              "DocumentMoniker": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Controllers\\ClientController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ClientController.cs",
+              "ToolTip": "C:\\Users\\Usman\\source\\repos\\FYP (MehfilBook)\\Controllers\\ClientController.cs",
+              "RelativeToolTip": "Controllers\\ClientController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-18T15:06:33.692Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

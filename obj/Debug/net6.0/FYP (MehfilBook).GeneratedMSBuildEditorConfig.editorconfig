@@ -1,0 +1,187 @@
+is_global = true
+build_property.TargetFramework = net6.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = FYP__MehfilBook_
+build_property.RootNamespace = FYP__MehfilBook_
+build_property.ProjectDir = C:\Users\Usman\source\repos\FYP (MehfilBook)\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 6.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Usman\source\repos\FYP (MehfilBook)
+build_property._RazorSourceGeneratorDebug = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Admin/Banquet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQmFucXVldC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Admin/Coupans.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ291cGFucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Admin/Vendors.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVmVuZG9ycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/BanquetImages.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxCYW5xdWV0SW1hZ2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/Booking.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxCb29raW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/Booking_List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxCb29raW5nX0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/Coupon.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxDb3Vwb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/CreateBanquet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxDcmVhdGVCYW5xdWV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/Food.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxGb29kLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/Invoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxJbnZvaWNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/SaleOrder.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxTYWxlT3JkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/update_banquet_page.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblx1cGRhdGVfYmFucXVldF9wYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/B_Admin/User.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQl9BZG1pblxVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Client/About.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XEFib3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Client/Banquet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XEJhbnF1ZXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Client/Booking_Banquet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XEJvb2tpbmdfQmFucXVldC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Client/Contact.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XENvbnRhY3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Client/DetailedBooking.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XERldGFpbGVkQm9va2luZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Client/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Client/Quotation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XFF1b3RhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Client/user_bookings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50XHVzZXJfYm9va2luZ3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Home/Auth.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBdXRoLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Home/ForgetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxGb3JnZXRQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Shared/AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEFkbWluTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Shared/B_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEJfQWRtaW5MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Shared/ClientLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENsaWVudExheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Shared/VendorLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFZlbmRvckxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Vendor/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Vendor/Invoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXEludm9pY2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Vendor/InvoiceFood.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXEludm9pY2VGb29kLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Vendor/Package.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXFBhY2thZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Vendor/PackageFood.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXFBhY2thZ2VGb29kLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Vendor/update_package_page.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVuZG9yXHVwZGF0ZV9wYWNrYWdlX3BhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Usman/source/repos/FYP (MehfilBook)/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-9p0x2xl2lx

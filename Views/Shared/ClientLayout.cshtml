@@ -1,0 +1,249 @@
+﻿@using Newtonsoft.Json
+@{
+    var user = Context.Session.GetString("client");
+    Users? userdata = null;
+
+    if (string.IsNullOrEmpty(user))
+    {
+        Context.Response.Redirect("/Home/Auth");
+    }
+    else
+    {
+        userdata = JsonConvert.DeserializeObject<Users>(user);
+        if (userdata == null || userdata.RoleId != 4)
+        {
+            Context.Response.Redirect("/Home/Auth");
+        }
+    }
+}
+
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+
+<!-- Mirrored from themewagon.github.io/eventcon/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 09 May 2025 10:43:40 GMT -->
+<!-- Added by HTTrack -->
+<meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>EventCon</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- <link rel="manifest" href="site.webmanifest"> -->
+    <link rel="shortcut icon" type="image/x-icon" href="~/user/img/favicon.png">
+    <!-- Place favicon.ico in the root directory -->
+    <!-- CSS here -->
+    <link rel="stylesheet" href="~/user/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/user/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/user/css/magnific-popup.css">
+    <link rel="stylesheet" href="~/user/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/user/css/themify-icons.css">
+    <link rel="stylesheet" href="~/user/css/gijgo.css">
+    <link rel="stylesheet" href="~/user/css/nice-select.css">
+    <link rel="stylesheet" href="~/user/css/animate.css">
+    <link rel="stylesheet" href="~/user/css/flaticon.css">
+    <link rel="stylesheet" href="~/user/css/slicknav.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="~/user/css/style.css">
+    <!-- <link rel="stylesheet" href="~/user/css/responsive.css"> -->
+</head>
+
+<body>
+    @{
+        var successMsg = Context.Request.Cookies["success-msg"];
+        if (!string.IsNullOrEmpty(successMsg))
+        {
+            <div id="message" class="fixed-msg text-center bg-success text-white p-2 w-50 mt-3">
+                @successMsg
+            </div>
+        }
+
+        var errorMsg = Context.Request.Cookies["error-msg"];
+        if (!string.IsNullOrEmpty(errorMsg))
+        {
+            <div id="message" class="fixed-msg text-center bg-danger text-white p-2 w-50 mt-3">
+                @errorMsg
+            </div>
+        }
+
+        var infoMsg = Context.Request.Cookies["info-msg"];
+        if (!string.IsNullOrEmpty(infoMsg))
+        {
+            <div id="message" class="fixed-msg text-center bg-info text-dark p-2 w-50 mt-3">
+                @infoMsg
+            </div>
+        }
+    }
+    <!--[if lte IE 9]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+        <![endif]-->
+    <!-- header-start -->
+    <header>
+        <div class="header-area ">
+            <div id="sticky-header" class="main-header-area">
+                <div class="container">
+                    <div class="header_bottom_border">
+                        <div class="row align-items-center">
+                            <div class="col-xl-3 col-lg-3">
+                                <div class="logo">
+                                    <a href="index.html">
+                                        <img src="~/user/img/logo.png" alt="">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6">
+                                <div class="main-menu  d-none d-lg-block">
+                                    <nav>
+                                        <ul id="navigation" class="navbar-items">
+                                            <li><a asp-action="Index" asp-controller="Client">home</a></li>
+                                            <li><a asp-action="About" asp-controller="Client">About</a></li>
+                                            <li><a asp-action="user_bookings" asp-controller="Client">Our Bookings</a></li>
+                                            <li><a asp-action="Banquet" asp-controller="Client">Banquets</a></li>
+                                            <li><a asp-action="Contact" asp-controller="Client">Contact</a></li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-lg-3 d-none d-lg-block">
+                                <div class="custom-buy-ticket">
+                                    <div class="custom-dropdown">
+                                        <a href="#" class="custom-dropdown-toggle">@userdata.FirstName - @userdata.LastName <i class="ti-angle-down"></i></a>
+                                        <ul class="custom-dropdown-menu">
+                                            <li><a asp-action="Logout" asp-controller="Client">Logout</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="mobile_menu d-block d-lg-none"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- header-end -->
+    <div>
+        @RenderBody()
+    </div>
+    <!-- footer_start  -->
+    <footer class="footer">
+        <div class="footer_top">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 col-md-8">
+                        <div class="footer_widget">
+                            <div class="address_details text-center">
+                                <h4 class="wow fadeInUp" data-wow-duration="1s" data-wow-delay=".3s"><span style="color: white;">Date Today: </span><script>document.write(new Date().getDate());</script> - <script>document.write(new Date().getMonth() + 1);</script> - <script>document.write(new Date().getFullYear());</script></h4>
+                                <p class="wow fadeInUp" data-wow-duration="1s" data-wow-delay=".5s">Easy Banuqet Booking Website</p>
+                                <a href="#" class="boxed-btn3 wow fadeInUp" data-wow-duration="1s" data-wow-delay=".6s">Booking</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copy-right_text">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <p class="copy_right text-center wow fadeInDown" data-wow-duration="1s" data-wow-delay=".5s">
+                            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                            Copyright &copy; <script>document.write(new Date().getFullYear()); </script><i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="">MehfillBook</a>
+                            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- footer_end  -->
+    <!-- JS here -->
+    <script src="~/user/js/vendor/modernizr-3.5.0.min.js"></script>
+    <script src="~/user/js/vendor/jquery-1.12.4.min.js"></script>
+    <script src="~/user/js/popper.min.js"></script>
+    <script src="~/user/js/bootstrap.min.js"></script>
+    <script src="~/user/js/owl.carousel.min.js"></script>
+    <script src="~/user/js/isotope.pkgd.min.js"></script>
+    <script src="~/user/js/ajax-form.js"></script>
+    <script src="~/user/js/waypoints.min.js"></script>
+    <script src="~/user/js/jquery.counterup.min.js"></script>
+    <script src="~/user/js/imagesloaded.pkgd.min.js"></script>
+    <script src="~/user/js/scrollIt.js"></script>
+    <script src="~/user/js/jquery.scrollUp.min.js"></script>
+    <script src="~/user/js/wow.min.js"></script>
+    <script src="~/user/js/gijgo.min.js"></script>
+    <script src="~/user/js/nice-select.min.js"></script>
+    <script src="~/user/js/jquery.slicknav.min.js"></script>
+    <script src="~/user/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/user/js/tilt.jquery.js"></script>
+    <script src="~/user/js/plugins.js"></script>
+
+
+
+    <!--contact js-->
+    <script src="~/user/js/contact.js"></script>
+    <script src="~/user/js/jquery.ajaxchimp.min.js"></script>
+    <script src="~/user/js/jquery.form.js"></script>
+    <script src="~/user/js/jquery.validate.min.js"></script>
+    <script src="~/user/js/mail-script.js"></script>
+
+
+    <script src="~/user/js/main.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            setTimeout(function () {
+                $('#message').fadeOut();
+            }, 3000);
+        });
+
+        $(document).ready(function () {
+            $('#usersTable').DataTable();
+        });
+
+        const cards = document.querySelectorAll(".banquet-card");
+        const pageSize = 9; // 3 rows * 3 columns per page
+        let currentPage = 1;
+
+        function showPage(page) {
+            const start = (page - 1) * pageSize;
+            const end = start + pageSize;
+
+            cards.forEach((card, index) => {
+                card.style.display = (index >= start && index < end) ? "block" : "none";
+            });
+
+            currentPage = page;
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(cards.length / pageSize);
+            const pagination = document.getElementById("pagination");
+            pagination.innerHTML = "";
+
+            for (let i = 1; i <= totalPages; i++) {
+                const li = document.createElement("li");
+                li.className = "page-item" + (i === currentPage ? " active" : "");
+                li.innerHTML = `<button class="page-link" onclick="showPage(${i})">${i}</button>`;
+                pagination.appendChild(li);
+            }
+        }
+
+        // On load
+        showPage(1);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+
+<!-- Mirrored from themewagon.github.io/eventcon/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 09 May 2025 10:44:01 GMT -->
+</html>

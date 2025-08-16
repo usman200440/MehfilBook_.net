@@ -1,0 +1,340 @@
+﻿@model FYP__MehfilBook_.Models.Invoices
+
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+    ViewData["Title"] = "Invoice Details";
+}
+
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Booking Details</h2>
+
+    <!-- Quotation Section -->
+    <div id="quotation-section" class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Quotation Details</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>Quotation Number</th>
+                        <td>Q-@Model.SaleOrders.Quotations.QuotationID.ToString("D5")</td>
+                    </tr>
+                    <tr>
+                        <th>Event Date</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null && Model.SaleOrders.Quotations.EventDate != null)
+                            {
+                                @Model.SaleOrders.Quotations.EventDate.ToString("d-MMMM-yyyy")
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Guests Count</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null)
+                            {
+                                @Model.SaleOrders.Quotations.GuestsCount
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Total Quotation Amount</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null)
+                            {
+                                @Model.SaleOrders.Quotations.TotalAmount
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Customer Name</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null && Model.SaleOrders.Quotations.Users != null)
+                            {
+                                @Model.SaleOrders.Quotations.Users.FirstName @(" ") @Model.SaleOrders.Quotations.Users.LastName
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Customer Email</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null && Model.SaleOrders.Quotations.Users != null)
+                            {
+                                @Model.SaleOrders.Quotations.Users.Email
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Customer CNIC</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null && Model.SaleOrders.Quotations.Users != null)
+                            {
+                                @Model.SaleOrders.Quotations.Users.CNIC
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Banquet Name</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null && Model.SaleOrders.Quotations.Banquet != null)
+                            {
+                                @Model.SaleOrders.Quotations.Banquet.BanquetName
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Banquet Location</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null && Model.SaleOrders.Quotations.Banquet != null)
+                            {
+                                @Model.SaleOrders.Quotations.Banquet.Location
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Banquet Rate</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null)
+                            {
+                                @Model.SaleOrders.Quotations.Banquet_rates @(" rps")
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Banquet Tax</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null)
+                            {
+                                @Model.SaleOrders.Quotations.Banquet_Tax @(" %")
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Food Package</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null)
+                            {
+                                @Model.SaleOrders.Quotations.Vendor_Rates @(" rps")
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Package Tax</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null)
+                            {
+                                @Model.SaleOrders.Quotations.Vendor_Tax @(" %")
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Discount Code</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null && Model.SaleOrders.Quotations.DiscountCoupons != null)
+                            {
+                                @Model.SaleOrders.Quotations.DiscountCoupons.Code
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Discount Value</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.Quotations != null && Model.SaleOrders.Quotations.DiscountCoupons != null)
+                            {
+                                @Model.SaleOrders.Quotations.DiscountCoupons.DiscountValue
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-end">
+            <button class="btn btn-outline-secondary no-print" onclick="printSection('quotation-section')">🖨️ Print Quotation</button>
+        </div>
+    </div>
+
+    <!-- Sale Order Section -->
+    <div id="saleorder-section" class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Sale Order Details</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>SaleOrder Number</th>
+                        <td>
+                                SO-@Model.SaleOrders.OrderID.ToString("D5")
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Quotation Number</th>
+                        <td>Q-@Model.SaleOrders.Quotations.QuotationID.ToString("D5")</td>
+                    </tr>
+                    <tr>
+                        <th>Order Date</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null && Model.SaleOrders.OrderDate != null)
+                            {
+                                @Model.SaleOrders.OrderDate.ToString("dd-MMMM-yyyy")
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Final Amount</th>
+                        <td>
+                            @if (Model != null && Model.SaleOrders != null)
+                            {
+                                @Model.SaleOrders.FinalAmount
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-end">
+            <button class="btn btn-outline-secondary no-print" onclick="printSection('saleorder-section')">🖨️ Print Sale Order</button>
+        </div>
+    </div>
+
+    <!-- Invoice Section -->
+    <div id="invoice-section" class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Invoice Information</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>Invoice Number</th>
+                        <td>In-@Model.InvoiceID.ToString("D5")</td>
+                    </tr>
+                    <tr>
+                        <th>SaleOrder Number</th>
+                        <td>
+                            SO-@Model.SaleOrders.OrderID.ToString("D5")
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Invoice Date</th>
+                        <td>
+                            @if (Model != null && Model.InvoiceDate != null)
+                            {
+                                @Model.InvoiceDate.ToString("dd-MMMM-yyyy")
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Total Amount</th>
+                        <td>
+                            @if (Model != null)
+                            {
+                                @Model.TotalAmount @(" rps")
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Paid Status</th>
+                        <td>
+                            @if (Model != null)
+                            {
+                                @Model.PaidStatus
+                            }
+                            else
+                            {
+                                @("Null")
+                            }
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-end">
+            <button class="btn btn-outline-secondary no-print" onclick="printSection('invoice-section')">🖨️ Print Invoice</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function printSection(sectionId) {
+        var printContents = document.getElementById(sectionId).innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        window.location.reload();
+    }
+</script>

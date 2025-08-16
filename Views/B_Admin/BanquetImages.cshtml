@@ -1,0 +1,69 @@
+﻿@model List<FYP__MehfilBook_.Models.BanquetImages>
+
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+    var name = TempData["BanquetName"] as string;
+    var type = TempData["BanquetType"] as string;
+    var b_id = TempData["BanquetID"];
+}
+
+<h2 class="mt-4">@name - @type - Images</h2>
+
+<div class="table-responsive mb-5">
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Image</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int count = 1;
+                foreach (var img in Model)
+                {
+                    <tr>
+                        <td>@count</td>
+                        <td>
+                            <img src="~/uploads/@img.Name" alt="Image" width="100" height="70" />
+                        </td>
+                        <td>
+                            <form asp-action="DeleteBanquetImage" asp-controller="B_Admin" method="post"
+                                  onsubmit="return confirm('Are you sure you want to delete this image?');">
+                                <input type="hidden" name="id" value="@img.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    count++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" class="text-center text-muted">No images found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="text-center">
+    <form asp-action="AddMoreImages" asp-controller="B_Admin" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="banquetId" value="@b_id"/>
+        <div class="form-group">
+            <label>Upload Images</label>
+            <div class="custom-file-upload">
+                <label for="Images" class="upload-label">
+                    <i class="fas fa-cloud-upload-alt"></i> Choose Images
+                </label>
+                <input type="file" id="Images" name="Images" onchange="updateFileList()" />
+                <small id="file-count" class="form-text text-muted">No file selected</small>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Image</button>
+    </form>
+</div>
+

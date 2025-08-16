@@ -1,0 +1,52 @@
+﻿@model List<FYP__MehfilBook_.Models.Users>
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Vendors with Packages and Foods</h2>
+
+    @foreach (var user in Model)
+    {
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">@user.FirstName @user.LastName</h5>
+                <small>Email: @user.Email</small>
+            </div>
+            <div class="card-body">
+                @if (user.packages != null && user.packages.Any())
+                {
+                    @foreach (var package in user.packages)
+                    {
+                        <div class="border rounded p-3 mb-3">
+                            <h6 class="fw-bold">Package: @package.Name</h6>
+                            <p class="mb-1">Price: <span class="text-success">Rs. @package.price</span></p>
+                            <p>Persons: @package.person</p>
+
+                            @if (package.Foods != null && package.Foods.Any())
+                            {
+                                <ul class="list-group list-group-flush">
+                                    @foreach (var food in package.Foods)
+                                    {
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            • @food.food_name
+                                            <span class="badge bg-secondary text-white">Qty: @food.qty kg</span>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <p class="text-muted mb-0">No food items in this package.</p>
+                            }
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted">No packages available for this user.</p>
+                }
+            </div>
+        </div>
+    }
+</div>

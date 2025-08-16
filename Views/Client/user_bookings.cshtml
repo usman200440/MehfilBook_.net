@@ -1,0 +1,95 @@
+﻿@model List<FYP__MehfilBook_.Models.Invoices>
+@{
+    Layout = "~/Views/Shared/ClientLayout.cshtml";
+}
+
+<div class="bradcam_area">
+    <div class="single_bradcam  d-flex align-items-center bradcam_bg_1 overlay">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-xl-12">
+                    <div class="bradcam_text text-center">
+                        <div class="shape_1 wow fadeInUp" data-wow-duration="1s" data-wow-delay=".2s">
+                            <img src="~/user/img/shape/shape_1.svg" alt="">
+                        </div>
+                        <div class="shape_2 wow fadeInDown" data-wow-duration="1s" data-wow-delay=".3s">
+                            <img src="~/user/img/shape/shape_2.svg" alt="">
+                        </div>
+                        <h3 class="wow fadeInRight" data-wow-duration="1s" data-wow-delay=".3s">User - Booking</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="table-responsive mb-5" style="overflow-x: auto;">
+    <table id="usersTable" class="display table table-bordered table-striped" style="min-width: 1400px; white-space: nowrap;">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Quotation</th>
+                <th>SaleOrder</th>
+                <th>Invoice</th>
+                <th>Event Date</th>
+                <th>Status</th>
+                <th>Remaining Amount</th>
+                <th>Total Rate</th>
+                <th>Full Detail</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int number = 1;
+                foreach (var x in Model)
+                {
+                    <tr>
+                        <td>@number</td>
+                        <td>Q-@x.SaleOrders.QuotationID.ToString("D5")</td>
+                        <td>SO-@x.SaleOrders.QuotationID.ToString("D5")</td>
+                        <td>In-@x.InvoiceID.ToString("D5")</td>
+                        <td>@x.SaleOrders.Quotations.EventDate.ToString("yyyy-MMM-dd")</td>
+                        <td>
+                            @{
+                                string status = x.PaidStatus?.ToLower();
+                            }
+                            @if (status == "paid")
+                            {
+                                <span class="badge bg-success text-white">Clear Paid</span>
+                            }
+                            else if (status == "unpaid")
+                            {
+                                <span class="badge bg-info text-white">Unpaid</span>
+                            }
+                            else if (status == "cancelled")
+                            {
+                                <span class="badge bg-danger text-white">Cancelled</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary text-white">Unknown</span>
+                            }
+                        </td>
+                        <td>@x.RemainingAmount <b class="text-danger"> Rps</b></td>
+                        <td>@x.TotalAmount <b class="text-danger"> Rps</b></td>
+                        <td>
+                            <a asp-action="DetailedBooking" asp-controller="Client" asp-route-id="@x.SaleOrders.QuotationID" class="btn btn-sm btn-primary">View</a>
+                        </td>
+                    </tr>
+                    number++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="16" class="text-center text-muted">No Record found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+

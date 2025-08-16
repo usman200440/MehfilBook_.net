@@ -1,0 +1,47 @@
+﻿@model List<FYP__MehfilBook_.Models.Foods>
+@{
+    Layout = "~/Views/Shared/VendorLayout.cshtml";
+    ViewData["Title"] = "Invoice Details";
+}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Food Details</h2>
+    <div id="saleorder-section" class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Food Details</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                @if (Model.Count > 0)
+                {
+                    @foreach (var f in Model)
+                    {
+                        <tr>
+                            <th>@f.food_name</th>
+                            <td>@f.qty kg</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <th class="text-center">No Record Found</th>
+                    </tr>
+                }
+            </table>
+        </div>
+        <div class="card-footer text-end">
+            <button class="btn btn-outline-secondary no-print" onclick="printSection('saleorder-section')">🖨️ Print Food Details</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function printSection(sectionId) {
+        var printContents = document.getElementById(sectionId).innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        window.location.reload();
+    }
+</script>

@@ -1,0 +1,34 @@
+﻿@model List<FYP__MehfilBook_.Models.Banquet>
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Banquets with Bookings</h2>
+
+    @foreach (var banquet in Model)
+    {
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">@banquet.BanquetName</h5>
+                <small>Location: @banquet.Location | Capacity: @banquet.Capacity</small>
+            </div>
+            <div class="card-body">
+                @if (banquet.Quotations != null && banquet.Quotations.Any())
+                {
+                    @foreach (var quotation in banquet.Quotations)
+                    {
+                        <div class="border rounded p-3 mb-3">
+                            <h6 class="fw-bold">Booking Date: @quotation.EventDate.ToString("yyyy-MM-dd")</h6>
+                            <p class="mb-1">Status: <span class="badge bg-success">Booked</span></p>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted">No bookings available for this banquet.</p>
+                }
+            </div>
+        </div>
+    }
+</div>

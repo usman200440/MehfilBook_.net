@@ -1,0 +1,92 @@
+﻿@model FYP__MehfilBook_.Models.Banquet
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4 mt-4">Update @Model.type</h2>
+
+<div class="card shadow p-4">
+    <form asp-action="UpdateBanquet" method="post">
+        <input asp-for="b_id" type="hidden" class="form-control" />
+        <div class="form-group">
+            <label>Name</label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-hotel"></i></span>
+                </div>
+                <input asp-for="BanquetName" class="form-control" />
+            </div>
+            <span asp-validation-for="BanquetName" class="text-danger"></span>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-8">
+                <label asp-for="Location"></label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-hotel"></i></span>
+                    </div>
+                    <input asp-for="Location" class="form-control" />
+                </div>
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="type"></label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-list"></i></span>
+                    </div>
+                    <select asp-for="type" class="form-control">
+                        <option value="" disabled>-- Select Type --</option>
+                        <option value="Banquet">Banquet</option>
+                        <option value="Lawn">Lawn</option>
+                    </select>
+                </div>
+                <span asp-validation-for="type" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-4">
+                <label asp-for="Capacity"></label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-users"></i></span>
+                    </div>
+                    <input asp-for="Capacity" class="form-control" type="number" min="1" />
+                </div>
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="rates">Rates (PKR)</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-money-bill"></i></span>
+                    </div>
+                    <input asp-for="rates" class="form-control" type="number" min="0" />
+                </div>
+                <span asp-validation-for="rates" class="text-danger"></span>
+            </div>
+
+            <div class="form-group col-md-4">
+                <label asp-for="Tax">Tax</label>
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-money-bill"></i></span>
+                    </div>
+                    <input asp-for="Tax" class="form-control" type="number" min="5" max="100" />
+                </div>
+                <span asp-validation-for="Tax" class="text-danger"></span>
+            </div>
+        </div>
+
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-success w-25">
+                <i class="fas fa-plus-circle"></i> Update Banquet
+            </button>
+        </div>
+    </form>
+</div>

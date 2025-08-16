@@ -1,0 +1,131 @@
+﻿@model List<FYP__MehfilBook_.Models.Invoices>
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+}
+
+<h4>Invoices</h4>
+
+<div class="table-responsive mb-5" style="overflow-x: auto;">
+    <table id="usersTable" class="display table table-bordered table-striped" style="min-width: 1400px; white-space: nowrap;">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Sale Order</th>
+                <th>Invoice Number</th>
+                <th>Banquet</th>
+                <th>User-CNIC</th>
+                <th>Event Date</th>
+                <th>Discount</th>
+                <th>Banquet Amount</th>
+                <th>Discount Banquet_Amount</th>
+                <th>Vendor Rates</th>
+                <th>Total Amount</th>
+                <th>Remaining Amount</th>
+                <th>Paid Amount</th>
+                <th>Status</th>
+                <th>Payment Received</th>
+                <th>Cancelled Booking</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int number = 1;
+                foreach (var x in Model)
+                {
+                    <tr>
+                        <td>@number</td>
+                        <td>
+                            <a asp-action="SaleOrder" asp-controller="B_Admin" asp-route-id="@x.InvoiceID" class="btn btn-sm btn-primary">View</a>
+                        </td>
+                        <td>In-@x.InvoiceID.ToString("D5")</td>
+                        <td>@x.SaleOrders.Quotations.Banquet.BanquetName</td>
+                        <td>@x.SaleOrders.Quotations.Users.CNIC</td>
+                        <td>@x.SaleOrders.Quotations.EventDate.ToString("yyyy-MMM-dd")</td>
+                        <td>
+                            @(x.SaleOrders.Quotations.DiscountCoupons?.DiscountValue != null
+                                ? $"{x.SaleOrders.Quotations.DiscountCoupons.DiscountValue} %"
+                                : "N/A")
+                        </td>
+
+                        <td>@x.SaleOrders.Quotations.Banquet.rates.00<b class="text-danger"> Rps</b></td>
+                        <td>@x.SaleOrders.Quotations.Banquet_rates <b class="text-danger"> Rps</b> + <b> Tax: </b> @x.SaleOrders.Quotations.Banquet_Tax<b class="text-danger">%</b></td>
+                        <td>
+                            @if (x.SaleOrders.Quotations.Vendor_Rates != 0)
+                            {
+                                @x.SaleOrders.Quotations.Vendor_Rates <b class="text-danger"> Rps</b> <span> + </span> <b> Tax: </b> @x.SaleOrders.Quotations.Vendor_Tax<b class="text-danger">%</b>
+
+                            }
+                            else
+                            {
+                                @:N/A
+                            }
+                        </td>
+
+                        <td>@x.TotalAmount <b class="text-danger"> Rps</b></td>
+                        <td>@x.RemainingAmount <b class="text-danger"> Rps</b></td>
+                        <td>@(x.TotalAmount - x.RemainingAmount) <b class="text-danger"> Rps</b></td>
+                        <td>
+                            @{
+                                string status = x.PaidStatus?.ToLower();
+                            }
+                            @if (status == "paid")
+                            {
+                                <span class="badge bg-success text-white">Clear Paid</span>
+                            }
+                            else if (status == "unpaid")
+                            {
+                                <span class="badge bg-info text-white">Unpaid</span>
+                            }
+                            else if (status == "cancelled")
+                            {
+                                <span class="badge bg-danger text-white">Cancelled</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary text-white">Unknown</span>
+                            }
+                        </td>
+                        <td>
+                            <form asp-action="recieveamount" method="post" class="d-flex gap-2">
+                                <input type="hidden" name="id" value="@x.InvoiceID" />
+                                <input type="number"
+                                       name="recieve"
+                                       min="1"
+                                       max="@x.RemainingAmount"
+                                       value=""
+                                       placeholder="Receive Amount"
+                                       class="form-control me-2"
+                                       style="width: 200px;"
+                                @(status == "paid" || status == "cancelled" ? "disabled" : "") />
+
+                                <input type="submit"
+                                       name="name"
+                                       value="Received"
+                                       class="btn btn-primary"
+                                @(status == "paid" || status == "cancelled" ? "disabled" : "") />
+                            </form>
+                        </td>
+                        <td>
+                            <a asp-action="cancelled_quotation" asp-route-id="@x.InvoiceID" asp-controller="B_Admin"
+                               class="btn btn-sm btn-danger cancel-btn"
+                               style="@(status == "paid" || status == "cancelled" ? "pointer-events: none; opacity: 0.6; cursor: not-allowed;" : "")">
+                                Cancelled
+                            </a>
+
+                        </td>
+
+                    </tr>
+                    number++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="16" class="text-center text-muted">No Banquet found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

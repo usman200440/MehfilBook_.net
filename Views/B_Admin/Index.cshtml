@@ -1,0 +1,116 @@
+﻿@model FYP__MehfilBook_.Models.Users
+@{
+    Layout = "~/Views/Shared/B_AdminLayout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row text-center mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card border-success shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-success">✅ Paid Bookings</h5>
+                    <h3>@(ViewBag.paid ?? 0)</h3> <!-- Agar null ho to 0 show hoga -->
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-warning shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-warning">🕒 Unpaid Bookings</h5>
+                    <h3>@(ViewBag.unpaid ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-danger shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">❌ Cancelled</h5>
+                    <h3>@(ViewBag.cancelled ?? 0)</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-primary shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">💰 Paid Amount</h5>
+                    <h3>
+                        @(
+                            ViewBag.TotalBanquetAmount != null
+                            ? ((decimal)ViewBag.TotalBanquetAmount).ToString("C", new System.Globalization.CultureInfo("ur-PK"))
+                            : "N/A"
+                            )
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <h2 class="text-center mb-4 text-primary">Banquet Owner Profile</h2>
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">User Details</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <tr>
+                    <th>First Name</th>
+                    <td>@Model.FirstName</td>
+                </tr>
+                <tr>
+                    <th>Last Name</th>
+                    <td>@Model.LastName</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>@Model.Email</td>
+                </tr>
+                <tr>
+                    <th>CNIC</th>
+                    <td>@Model.CNIC</td>
+                </tr>
+                <tr>
+                    <th>Phone Number</th>
+                    <td>@Model.Phone</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-5 text-center">
+        <h4 class="text-secondary mb-3">Quick Access</h4>
+        <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+                <a asp-action="Booking" asp-controller="B_Admin" class="btn btn-outline-primary w-100 py-3 shadow-sm">
+                    🍽️ Food Package
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a asp-action="CreateBanquet" asp-controller="B_Admin" class="btn btn-outline-success w-100 py-3 shadow-sm">
+                    🧾 Invoice
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a asp-action="User" asp-controller="B_Admin" class="btn btn-outline-primary w-100 py-3 shadow-sm">
+                    🧾 Create User
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a asp-action="Coupon" asp-controller="B_Admin" class="btn btn-outline-success w-100 py-3 shadow-sm">
+                    🧾 Coupons
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a asp-action="Booking_List" asp-controller="B_Admin" class="btn btn-outline-primary w-100 py-3 shadow-sm">
+                    🧾 Bookings List
+                </a>
+            </div>
+            <div class="col-md-3 mb-3">
+                <a asp-action="Food" asp-controller="B_Admin" class="btn btn-outline-success w-100 py-3 shadow-sm">
+                    🧾 Food Packges
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

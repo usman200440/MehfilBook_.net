@@ -1,0 +1,158 @@
+﻿@model FYP__MehfilBook_.Models.Package
+
+@{
+    Layout = "~/Views/Shared/VendorLayout.cshtml";
+    var package_list = (List<Package>)TempData["package"];
+}
+
+
+<h2 class="mb-4 mt-4">Create Package</h2>
+
+<div class="card shadow p-4">
+    <form asp-action="Package" method="post">
+        <div class="form-group">
+            <label>Package Name</label>
+            <input asp-for="Name" name="Name" class="form-control" required />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-2">
+                <label>No. of Persons</label>
+                <input asp-for="person" name="person" type="number" min="1" class="form-control" required />
+                <span asp-validation-for="person" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-5">
+                <label>Price (PKR)</label>
+                <input asp-for="price" name="price" type="number" min="0" class="form-control" required />
+                <span asp-validation-for="price" class="text-danger"></span>
+            </div>
+            <div class="form-group col-md-5">
+                <label>Tax</label>
+                <input asp-for="Tax" name="tax" type="number" min="5" max="100" class="form-control" required />
+                <span asp-validation-for="Tax" class="text-danger"></span>
+            </div>
+        </div>
+
+
+        <hr />
+        <h5>Food Items</h5>
+        <div id="food-items">
+            <div class="form-row mb-2">
+                <div class="form-group col-md-8">
+                    <input type="text" name="foodNames" class="form-control" placeholder="Food Name" required />
+                </div>
+                <div class="form-group col-md-4">
+                    <input type="number" name="foodQtys" class="form-control" placeholder="Quantity in KG" min="1" required />
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <button type="button" class="btn btn-primary" onclick="addFoodItem()">
+                <i class="fas fa-plus-circle"></i> Add Another Food
+            </button>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-success w-25">
+                <i class="fas fa-check-circle"></i> Create Package
+            </button>
+        </div>
+    </form>
+</div>
+
+<hr class="my-5" />
+<h4>Existing Vendors</h4>
+
+<div class="table-responsive mb-5">
+    <table id="usersTable" class="display table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>No Of Person</th>
+                <th>Price</th>
+                <th>Tax</th>
+                <th>Status</th>
+                <th>Action</th>
+                <th>Update</th>
+                <th>Foods</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (package_list != null && package_list.Any())
+            {
+                int number = 1;
+                foreach (var x in package_list)
+                {
+                    <tr>
+                        <td>@number</td>
+                        <td>@x.Name</td>
+                        <td>@x.person</td>
+                        <td>@x.price</td>
+                        <td>@x.Tax</td>
+                        @if (x.IsActive == "Deactive")
+                        {
+                            <td class="bg-danger text-white">@x.IsActive</td>
+                        }
+                        else
+                        {
+                            <td class="bg-success text-white">@x.IsActive</td>
+                        }
+                        @if (x.IsActive == "Deactive")
+                        {
+                            <td>
+                                <a asp-route-id="@x.Id" asp-action="VendorStatus" asp-controller="Vendor" class="btn btn-outline-dark">Active</a>
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+                                <a asp-route-id="@x.Id" asp-action="VendorStatus" asp-controller="Vendor" class="btn btn-outline-dark">Deactive</a>
+                            </td>
+                        }
+                        <td>
+                            <a asp-route-id="@x.Id" asp-action="update_package_page" asp-controller="Vendor" class="btn btn-success">Update</a>
+                        </td>
+                        <td>
+                            <a asp-route-id="@x.Id" asp-action="PackageFood" asp-controller="Vendor" class="btn btn-info">View</a>
+                        </td>
+                    </tr>
+                    number++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center text-muted">No Package found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+<script>
+    function addFoodItem() {
+        const container = document.getElementById("food-items");
+        const row = document.createElement("div");
+        row.className = "form-row mb-2";
+        row.innerHTML = `
+                <div class="form-group col-md-6">
+                    <input type="text" name="foodNames" class="form-control" placeholder="Food Name" required />
+                </div>
+                <div class="form-group col-md-4">
+                    <input type="number" name="foodQtys" class="form-control" placeholder="Quantity in KG" min="1" required />
+                </div>
+                <div class="form-group col-md-2">
+                    <button type="button" class="btn btn-danger" onclick="removeFoodItem(this)">Remove</button>
+                </div>`;
+        container.appendChild(row);
+    }
+
+    function removeFoodItem(button) {
+        const row = button.closest(".form-row");
+        row.remove();
+    }
+</script>
